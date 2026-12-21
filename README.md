@@ -2,7 +2,7 @@
 
 QAU Atlas is a website where students and visitors chat with **Atlas**, an AI assistant that answers questions about Quaid-i-Azam University, Islamabad: hostels, fee structure, departments, scholarships, directions to campus and the weather in Islamabad.
 
-**Live site:** https://screen-scene-recreator-06.lovable.app
+**Live site:** https://qau-atlas.lovable.app
 
 ## How it works
 
