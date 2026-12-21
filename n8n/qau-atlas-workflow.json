@@ -1,0 +1,578 @@
+{
+  "name": "MCP SERVER WITH RAG",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "616a5f3f-ce1b-46ea-a094-8a32f6d10002",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        304,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1Iw15qsAazxhu8egIDfMw_39kO3Pn1YDw",
+          "mode": "list",
+          "cachedResultName": "qau_rag_knowledge_base.txt",
+          "cachedResultUrl": "https://drive.google.com/file/d/1Iw15qsAazxhu8egIDfMw_39kO3Pn1YDw/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "id": "921e6388-20ee-484d-9858-e9f278661055",
+      "name": "Download file",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        496,
+        0
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CdcG3HezkRysKEcl",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "id": "e5ab5d27-eebf-45d2-9ed3-d455c2469f88",
+      "name": "Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        784,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6cbbeba5-6129-4cd2-85c0-ca4941d30aea",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        688,
+        144
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RA0xWSlZ48daRscj",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "id": "20bcc17b-a69e-43fd-a983-b2b3a594bd33",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "path": "30314d34-22e0-4197-bb88-e84addfafa69"
+      },
+      "id": "9059eab0-9628-44ea-9a43-d5e95b24283a",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        192
+      ],
+      "webhookId": "30314d34-22e0-4197-bb88-e84addfafa69"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Knowledge base for Quaid-i-Azam University (QAU), Islamabad. Use this FIRST for any question about QAU history, faculties and departments, programmes (BS, MS, MPhil, PhD, Pharm-D, LLB, MBA), admissions, fee structure, scholarships, hostels, library, facilities, rankings and contact details. Pass the user's question as the query.",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "id": "32f74938-e7b0-4a2c-ab0b-9f26658b58cb",
+      "name": "Simple Vector Store1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        832,
+        352
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "cf951fb5-b48c-43fb-8f13-aa10edbc2a58",
+      "name": "Embeddings Google Gemini1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        480
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RA0xWSlZ48daRscj",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9509b2c2-38a6-4655-85c4-6bdc0c0f6e2b",
+      "name": "Send a message in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        464
+      ],
+      "webhookId": "122aa0cb-e0a4-49fe-9287-075879687926",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0CWdFKL09Vk7DMEG",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "af4126ab-4f0a-4f8b-ad44-4297a6d38030",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        368,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"{{ $fromAI('query', `The web search query`, 'string') }}\",\n  \"max_results\": 3,\n  \"include_answer\": \"basic\"\n}",
+        "options": {}
+      },
+      "id": "798381e4-743b-4369-8545-f02a364e578f",
+      "name": "TAVILY",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        128,
+        432
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "f5K2X9tBIfxSRxel",
+          "name": "Portfolio Tavily"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "2418341b-5e1a-4cd7-8d01-5194a26fba6f",
+      "name": "Wikipedia",
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        0,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "19vznIN9vSW5tsi0RZBGd5sTq87jzNb6kQ4_qjNTv0D8",
+          "mode": "list",
+          "cachedResultName": "uni client",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19vznIN9vSW5tsi0RZBGd5sTq87jzNb6kQ4_qjNTv0D8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7nVvNZm3caSHu88oRYr4CeXxT1QNOEmi-3PrY7MPuo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Campus": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Campus', `Campus or city the enquiry is about`, 'string') }}",
+            "Department": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Department', `Department or programme the enquirer is interested in`, 'string') }}",
+            "Details": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Details', `Everything else from the conversation except name, email, department, semester and campus: the topics the enquirer asked about (fees, hostels, history, weather, etc.) and the answers given`, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', `Email address of the enquirer`, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', `Full name of the student or enquirer`, 'string') }}",
+            "Semester": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Semester', `Intended intake, for example Fall 2027`, 'string') }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Name",
+              "id": "Name",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Email",
+              "id": "Email",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Department",
+              "id": "Department",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Semester",
+              "id": "Semester",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Campus",
+              "id": "Campus",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Details",
+              "id": "Details",
+              "removed": false,
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d5af32f1-802f-443a-89b7-e53b5c05cbe6",
+      "name": "Append row in sheet in Google Sheets",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        496
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qwApFmxDxrIvesZk",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "m.qutab03@gmail.com",
+          "mode": "list",
+          "cachedResultName": "m.qutab03@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', `Event start date and time in ISO 8601 format with the +05:00 Asia/Karachi offset, for example 2026-12-24T11:00:00+05:00`, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', `Event end date and time in ISO 8601 format with the +05:00 Asia/Karachi offset. Default to one hour after the start`, 'string') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', `Details of the event, such as who it is for and what it is about`, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', `Short event title, for example QAU campus visit`, 'string') }}"
+        }
+      },
+      "id": "01218580-a738-4233-af84-3720d3cdddd7",
+      "name": "Create an event in Google Calendar",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        848,
+        512
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "ZH8uAQaJbjqjctqu",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "cityName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('City', `City name, for example Islamabad`, 'string') }}",
+        "language": "en"
+      },
+      "id": "94e8d6ab-c694-4c87-889d-c1fd8e1c2fe7",
+      "name": "OpenWeatherMap",
+      "type": "n8n-nodes-base.openWeatherMapTool",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        528
+      ],
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "gDFLmDvhFAQcHXUS",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Gets driving, walking or transit directions, distance and travel time from the user's starting place to Quaid-i-Azam University, Islamabad. Use when the user asks how to reach QAU or how long the trip takes.",
+        "method": "POST",
+        "url": "https://routes.googleapis.com/directions/v2:computeRoutes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"origin\": { \"address\": \"{{ $fromAI('origin', `Starting address or place, for example F-10 Markaz, Islamabad`, 'string') }}\" },\n  \"destination\": { \"address\": \"Quaid-i-Azam University, University Road, Islamabad, Pakistan\" },\n  \"travelMode\": \"{{ $fromAI('travel_mode', `One of DRIVE, WALK, TRANSIT or TWO_WHEELER`, 'string', 'DRIVE') }}\"\n}",
+        "options": {}
+      },
+      "id": "7c1d2f4e-5b86-4a3e-9d10-3e8f6a2b9c47",
+      "name": "Google Maps Route to QAU",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        656,
+        656
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "x5bHfKHVkUJTZhlF",
+          "name": "Header Auth account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TAVILY": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Maps Route to QAU": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a6971d59-ad9c-432a-b027-bd83e30dc64b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "instanceId": "ebe6c19738950ae6808e732149a3ea418ec824bc12497668d8486eda8a6472e1"
+  },
+  "nodeGroups": [],
+  "id": "5E8IgvpGPFXaWRdv",
+  "tags": []
+}
