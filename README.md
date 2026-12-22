@@ -24,7 +24,7 @@ Visitor  ->  QAU Atlas website (this repository)  ->  n8n chat webhook  ->  AI a
 | `src/lib/chat-config.ts` | The n8n webhook address and chat texts |
 | `src/components/site/` | Navbar, footer, logo, theme toggle |
 | `src/styles.css` | Colors, fonts and design tokens |
-| `n8n/` | The exported n8n workflow (see `n8n/README.md`) |
+| `n8n/` | The exported n8n workflow: `qau-atlas-workflow.json` |
 
 ## Connecting your own n8n workflow
 
