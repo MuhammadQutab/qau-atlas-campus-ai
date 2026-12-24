@@ -328,9 +328,9 @@
       "parameters": {
         "calendar": {
           "__rl": true,
-          "value": "m.qutab03@gmail.com",
+          "value": "your-calendar@example.com",
           "mode": "list",
-          "cachedResultName": "m.qutab03@gmail.com"
+          "cachedResultName": "your-calendar@example.com"
         },
         "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', `Event start date and time in ISO 8601 format with the +05:00 Asia/Karachi offset, for example 2026-12-24T11:00:00+05:00`, 'string') }}",
         "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', `Event end date and time in ISO 8601 format with the +05:00 Asia/Karachi offset. Default to one hour after the start`, 'string') }}",
